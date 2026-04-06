@@ -1,0 +1,41 @@
+@model optimizely_demo.Models.ViewModels.PostPageViewModel
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article class="container mt-5">
+
+    @if (!string.IsNullOrEmpty(Model.CoverImage))
+    {
+        <img src="@Model.CoverImage" alt="@Model.Title" class="img-fluid mb-4 w-100" style="max-height:400px; object-fit:cover;" />
+    }
+
+    <div class="mb-3">
+        @if (!string.IsNullOrEmpty(Model.PostCategory))
+        {
+            <span class="badge bg-primary me-2">@Model.PostCategory</span>
+        }
+        <small class="text-muted">
+            @Model.PublishedDate.ToString("MMMM dd, yyyy")
+            @if (!string.IsNullOrEmpty(Model.Author))
+            {
+                <span> · By @Model.Author</span>
+            }
+        </small>
+    </div>
+
+    <h1 class="mb-3">@Model.Title</h1>
+
+    @if (!string.IsNullOrEmpty(Model.Summary))
+    {
+        <p class="lead text-muted">@Model.Summary</p>
+    }
+
+    <hr />
+
+    <div class="post-body mt-4">
+        @Html.Raw(Model.BodyContent)
+    </div>
+
+</article>
